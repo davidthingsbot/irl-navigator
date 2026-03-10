@@ -110,6 +110,36 @@ Existing services, APIs, and data sources that could serve as building blocks:
 
 ---
 
+## Design Principles
+
+### Dual Interface: Beautiful Web App + AI-Accessible API
+
+irl-navigator is designed for two audiences simultaneously, and both must be first-class:
+
+**1. Human web interface — beautiful, polished, delightful**
+
+The web UI is not a demo or a wrapper around an API. It is a product. People should want to use it. Visual design matters: the map should be gorgeous, typography should be considered, interactions should feel fluid, and the overall experience should feel like something a designer cared about deeply. This means:
+- A compelling, modern visual aesthetic — not just functional
+- Smooth map animations and transitions
+- Thoughtfully designed trip-building flows
+- Mobile-responsive — it will be used on phones before and during trips
+- Fast — perceived performance is part of the UX
+
+**2. Bot/AI interface — clean, structured, efficient**
+
+Alongside the web UI, every capability must be accessible via a well-designed API that AI assistants and bots can use naturally. This means:
+- A REST/JSON API with predictable, well-documented endpoints
+- Natural language query endpoint — bots can pass a plain English query and get structured results back
+- Structured response schemas that are easy for LLMs to parse and act on
+- An MCP (Model Context Protocol) server so AI assistants like Claude can use irl-navigator as a tool natively
+- WebSocket endpoint for streaming results during long route computations
+
+The AI interface is not an afterthought. When David's personal assistant gets asked "what's the best stop for lunch on my drive to Tahoe today?", it should be able to call irl-navigator's API and get a structured, actionable answer in seconds. The system should be as pleasant to program against as the web UI is to use.
+
+These two audiences reinforce each other: the structured data model required for a clean AI API also makes the web UI more consistent and predictable. Build them together from the start.
+
+---
+
 ## Interaction Design Ideas
 
 How would a person actually use a tool like this? The interface needs to handle both the simplicity of casual queries and the complexity of detailed multi-stop planning.
@@ -361,6 +391,13 @@ This handles queries like "a cozy place with good vibes and pour-over coffee" �
 - Periodic ingestion from places APIs, charger networks, fuel price sources
 - ETL into a unified POI schema with normalized ratings and categories
 - Incremental updates for real-time data (prices, availability)
+
+**AI/Bot Interface:**
+- REST/JSON API with OpenAPI spec — every feature accessible programmatically
+- Natural language query endpoint (POST /query with plain text in, structured results out)
+- MCP server for native tool use by Claude, GPT, and other AI assistants
+- WebSocket endpoint for streaming results during long route computations
+- Structured response schemas optimized for LLM parsing (clear field names, no ambiguity)
 
 **Infrastructure:**
 - Container-based deployment (Docker / Kubernetes)
